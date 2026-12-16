@@ -1,0 +1,23 @@
+class Solution {
+    public int[] intersection(int[] nums1, int[] nums2) {
+        Set<Integer> set1 = new HashSet<>();
+        for (int el : nums1) {
+            set1.add(el);
+        }
+
+        Set<Integer> resultSet = new HashSet<>();
+        for (int el : nums2) {
+            if (set1.contains(el)) {
+                resultSet.add(el);
+            }
+        }
+
+        int[] result = new int[resultSet.size()];
+        int i = 0;
+        for (int num : resultSet) {
+            result[i++] = num;
+        }
+
+        return result;
+    }
+}
